@@ -35,7 +35,8 @@
             "4": "Switched off",
             "23": "Cleaning and service",
             "26": "User profiles",
-            "10": "Info"
+            "10": "Info",
+            "28": "Milk system rinse"
           },
           "default": "Unknown (%d)"
         }
@@ -94,6 +95,14 @@
           },
           "eq": 1,
           "emit": "Brewing"
+        },
+        {
+          "when": {
+            "op": "u8",
+            "at": 0
+          },
+          "eq": 28,
+          "emit": "Milk system rinse"
         }
       ]
     },
@@ -175,6 +184,44 @@
         "state_class": "measurement",
         "icon": "mdi:coffee",
         "accuracy_decimals": 0
+      }
+    },
+    {
+      "id": "rinse_step",
+      "name": "Milk rinse step",
+      "kind": "text_sensor",
+      "match": {
+        "dest": "0x21",
+        "cmd": "0x2000",
+        "payload": "1C",
+        "min_len": 3
+      },
+      "extract": {
+        "op": "u8",
+        "at": 2
+      },
+      "guards": [
+        {
+          "when": {
+            "op": "u8",
+            "at": 1
+          },
+          "eq": 255,
+          "emit": "Done"
+        }
+      ],
+      "transforms": [
+        {
+          "op": "map",
+          "values": {
+            "1": "Waiting for start",
+            "0": "Rinsing"
+          },
+          "default": "Unknown (%d)"
+        }
+      ],
+      "ha": {
+        "icon": "mdi:cup-water"
       }
     },
     {
@@ -305,6 +352,24 @@
         "op": "bit",
         "at": 6,
         "bit": 3
+      }
+    },
+    {
+      "id": "start_flashing",
+      "name": "Start button flashing",
+      "kind": "binary_sensor",
+      "match": {
+        "dest": "0x21",
+        "cmd": "0x2000",
+        "min_len": 7
+      },
+      "extract": {
+        "op": "bit",
+        "at": 6,
+        "bit": 5
+      },
+      "ha": {
+        "icon": "mdi:gesture-tap-button"
       }
     },
     {
