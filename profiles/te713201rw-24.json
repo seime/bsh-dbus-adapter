@@ -142,8 +142,21 @@
       },
       "transforms": [
         {
-          "op": "multiply",
-          "value": 0.26
+          "op": "calibrate_linear",
+          "datapoints": [
+            [
+              0,
+              0
+            ],
+            [
+              258,
+              68
+            ],
+            [
+              508,
+              183
+            ]
+          ]
         }
       ],
       "behavior": {
