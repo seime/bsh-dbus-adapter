@@ -7,7 +7,9 @@
     "product": "Siemens EQ.7 Plus",
     "manufacturer": "Siemens"
   },
-  "bus": {},
+  "bus": {
+    "baud": 9600
+  },
   "entities": [
     {
       "id": "state",
