@@ -86,12 +86,20 @@
           },
           "eq": 10,
           "emit": "Info"
+        },
+        {
+          "when": {
+            "op": "u8",
+            "at": 0
+          },
+          "eq": 1,
+          "emit": "Brewing"
         }
       ]
     },
     {
-      "id": "byte1_raw",
-      "name": "Byte 1 while brewing (raw)",
+      "id": "brew_progress",
+      "name": "Brew progress",
       "kind": "sensor",
       "match": {
         "dest": "0x21",
@@ -103,8 +111,20 @@
         "op": "u8",
         "at": 1
       },
+      "guards": [
+        {
+          "when": {
+            "op": "u8",
+            "at": 1
+          },
+          "eq": 255,
+          "emit": 100
+        }
+      ],
       "ha": {
-        "entity_category": "diagnostic"
+        "unit_of_measurement": "%",
+        "state_class": "measurement",
+        "icon": "mdi:progress-clock"
       }
     },
     {
@@ -262,7 +282,8 @@
             "9": "Max 2 spoons",
             "10": "Position swivel arm",
             "20": "Service - Calc'n'Clean",
-            "14": "Refill bean container"
+            "14": "Refill bean container",
+            "0": "None"
           },
           "default": "Unknown (%d)"
         }
@@ -413,7 +434,8 @@
             "0": "None",
             "4": "Up",
             "16": "Down",
-            "32": "Info"
+            "32": "Info",
+            "1": "Start"
           },
           "default": "Unknown (%d)"
         }
