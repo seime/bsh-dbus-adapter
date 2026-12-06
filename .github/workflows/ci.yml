@@ -2,7 +2,8 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    # build/** gets firmware out of a branch without opening a pull request.
+    branches: [main, 'build/**']
   pull_request:
 
 jobs:
@@ -85,6 +86,13 @@ jobs:
 
       - run: pip install --upgrade platformio
       - run: pio run -e ${{ matrix.env }}
+
+      # The app-only image is what the device's own update page accepts.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bsh-dbus-adapter-${{ matrix.env }}-app-only
+          path: .pio/build/${{ matrix.env }}/firmware.bin
+          retention-days: 14
 
   # Pure protocol logic, built for the host with sanitizers. Needs no ESP-IDF
   # and no network, so it is the fast feedback loop.
