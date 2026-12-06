@@ -128,6 +128,43 @@
       }
     },
     {
+      "id": "brew_volume",
+      "name": "Coffee this brew",
+      "kind": "sensor",
+      "match": {
+        "dest": "0x11",
+        "cmd": "0x1000",
+        "min_len": 3
+      },
+      "extract": {
+        "op": "u8",
+        "at": 2
+      },
+      "transforms": [
+        {
+          "op": "multiply",
+          "value": 0.26
+        }
+      ],
+      "behavior": {
+        "accumulate": {
+          "modulo": 256,
+          "while": {
+            "entity": "state",
+            "is": "Brewing"
+          }
+        },
+        "throttle_ms": 1000
+      },
+      "ha": {
+        "unit_of_measurement": "mL",
+        "device_class": "volume",
+        "state_class": "measurement",
+        "icon": "mdi:coffee",
+        "accuracy_decimals": 0
+      }
+    },
+    {
       "id": "drink_type",
       "name": "Drink type",
       "kind": "text_sensor",
