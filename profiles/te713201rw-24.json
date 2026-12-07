@@ -341,7 +341,7 @@
     },
     {
       "id": "steamer",
-      "name": "Steamer",
+      "name": "Steam LED",
       "kind": "binary_sensor",
       "match": {
         "dest": "0x21",
@@ -352,6 +352,9 @@
         "op": "bit",
         "at": 6,
         "bit": 3
+      },
+      "ha": {
+        "icon": "mdi:kettle-steam"
       }
     },
     {
@@ -370,6 +373,42 @@
       },
       "ha": {
         "icon": "mdi:gesture-tap-button"
+      }
+    },
+    {
+      "id": "start_led",
+      "name": "Start LED",
+      "kind": "binary_sensor",
+      "match": {
+        "dest": "0x21",
+        "cmd": "0x2000",
+        "min_len": 7
+      },
+      "extract": {
+        "op": "bit",
+        "at": 6,
+        "bit": 1
+      },
+      "ha": {
+        "icon": "mdi:play-circle"
+      }
+    },
+    {
+      "id": "profile_led",
+      "name": "Profile LED",
+      "kind": "binary_sensor",
+      "match": {
+        "dest": "0x21",
+        "cmd": "0x2000",
+        "min_len": 7
+      },
+      "extract": {
+        "op": "bit",
+        "at": 6,
+        "bit": 2
+      },
+      "ha": {
+        "icon": "mdi:account-circle"
       }
     },
     {
@@ -547,10 +586,13 @@
           "op": "map",
           "values": {
             "0": "None",
+            "1": "Start",
+            "2": "Profile",
             "4": "Up",
+            "8": "Cleaning",
             "16": "Down",
             "32": "Info",
-            "1": "Start"
+            "64": "Steam"
           },
           "default": "Unknown (%d)"
         }
@@ -558,6 +600,24 @@
       "ha": {
         "entity_category": "diagnostic",
         "icon": "mdi:gesture-tap-button"
+      }
+    },
+    {
+      "id": "knob",
+      "name": "Knob counter (raw)",
+      "kind": "sensor",
+      "match": {
+        "dest": "0x11",
+        "cmd": "0x1000",
+        "min_len": 2
+      },
+      "extract": {
+        "op": "u8",
+        "at": 1
+      },
+      "ha": {
+        "entity_category": "diagnostic",
+        "icon": "mdi:knob"
       }
     },
     {
